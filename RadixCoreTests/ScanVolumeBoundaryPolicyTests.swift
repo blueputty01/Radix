@@ -157,7 +157,12 @@ struct ScanVolumeBoundaryPolicyTests {
         do {
             volume = try await RAMDiskVolume(mountedAt: mountURL)
         } catch {
+            #if compiler(>=6.3)
             try Test.cancel("This test needs to mount a RAM disk: \(error)")
+            #else
+            Issue.record("This test needs to mount a RAM disk: \(error)")
+            return
+            #endif
         }
         defer { volume.detach() }
         try Data(repeating: 0x5A, count: 64 * 1_024).write(to: mountURL.appending(path: "foreign.bin"))
@@ -221,7 +226,12 @@ struct ScanVolumeBoundaryPolicyTests {
         do {
             volumes = try await NestedAPFSVolumes()
         } catch {
+            #if compiler(>=6.3)
             try Test.cancel("This test needs to create an APFS container on a RAM disk: \(error)")
+            #else
+            Issue.record("This test needs to create an APFS container on a RAM disk: \(error)")
+            return
+            #endif
         }
         defer { volumes.detach() }
         try Data(repeating: 0x5A, count: 64 * 1_024).write(to: volumes.innerURL.appending(path: "inner.bin"))

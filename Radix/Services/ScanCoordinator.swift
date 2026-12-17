@@ -207,7 +207,9 @@ final class ScanCoordinator: ObservableObject {
     init(
         scanService: any ScanEventStreaming = IncrementalScanService(),
         snapshotTransformService: any ScanSnapshotTransforming = ScanSnapshotTransformService(),
-        volumeCapacityProvider: @escaping @Sendable (URL) async -> VolumeCapacityRefresh = liveVolumeCapacity,
+        volumeCapacityProvider: @escaping @Sendable (URL) async -> VolumeCapacityRefresh = {
+            await liveVolumeCapacity(for: $0)
+        },
         progressThrottleDuration: Duration = .milliseconds(100),
         progressNow: @escaping () -> ContinuousClock.Instant = { .now },
         sleepForProgress: @escaping (Duration) async throws -> Void = { try await Task.sleep(for: $0) },

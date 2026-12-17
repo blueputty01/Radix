@@ -394,7 +394,7 @@ struct SharedAllocationOwnerAccumulatorTests {
 
         #expect(
             accumulator.duplicateAllocatedSizeByOwner == [
-                "/summary": 9_999 * 80
+                "/summary": Int64(9_999 * 80)
             ])
     }
 

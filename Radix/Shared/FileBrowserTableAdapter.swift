@@ -178,15 +178,7 @@ struct FileBrowserTableAdapter: NSViewRepresentable {
             self.session = session
             session.begin()
             adapter.onDragActiveChange(session.canCollect)
-            if #available(macOS 27, *) {
-                if table.beginDraggingSession(items: items, gesture: pan, source: self) == nil {
-                    session.end(operation: [])
-                    self.session = nil
-                    adapter.onDragActiveChange(false)
-                }
-            } else {
-                table.beginDraggingSession(with: items, event: press.event, source: self)
-            }
+            table.beginDraggingSession(with: items, event: press.event, source: self)
         }
 
         func draggingSession(

@@ -55,8 +55,8 @@ nonisolated struct ScanPathIndex {
         for (offset, entry) in fullPathKeys.enumerated() {
             if offset.isMultiple(of: 256) { try Task.checkCancellation() }
             let (path, scanKey) = entry
-            let isASCII = path.utf8.withContiguousStorageIfAvailable {
-                $0.reduce(UInt8(0), |) < 0x80
+            let isASCII: Bool = path.utf8.withContiguousStorageIfAvailable { buffer in
+                buffer.reduce(UInt8(0), |) < 0x80
             } ?? path.utf8.allSatisfy { $0 < 0x80 }
             if isASCII { continue }
             if let key = discoveryKey(for: path, parentKey: -1) {

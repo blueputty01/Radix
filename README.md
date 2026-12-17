@@ -84,7 +84,7 @@ Download the latest version from [Releases](https://github.com/colinvkim/Radix/r
 
 ## Building from Source
 
-Building the Radix app requires **Xcode 27 or later**. The Swift package
+Building the Radix app requires **Xcode 26.3 or later**. The Swift package
 requires Swift 6.2 or later.
 
 Clone the repository and run the Swift package tests:
